@@ -1,0 +1,159 @@
+openapi: 3.0.0
+
+info:
+  title: InkStudio API
+  description: API para la gestión de un estudio de tatuajes
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+
+paths:
+
+  /artists:
+
+    get:
+      summary: Obtener todos los tatuadores
+
+      responses:
+        "200":
+          description: Lista de tatuadores obtenida correctamente
+
+
+    post:
+      summary: Crear un tatuador
+
+      security:
+        - bearerAuth: []
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TattooArtist"
+
+      responses:
+        "201":
+          description: Tatuador creado correctamente
+
+        "400":
+          description: Error de validación
+
+        "401":
+          description: Usuario no autenticado
+
+
+  /artists/{id}:
+
+    get:
+      summary: Obtener un tatuador por ID
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+
+          schema:
+            type: string
+
+      responses:
+        "200":
+          description: Tatuador encontrado
+
+        "404":
+          description: Tatuador no encontrado
+
+
+    put:
+      summary: Actualizar un tatuador
+
+      security:
+        - bearerAuth: []
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+
+          schema:
+            type: string
+
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TattooArtist"
+
+      responses:
+        "200":
+          description: Tatuador actualizado
+
+        "404":
+          description: Tatuador no encontrado
+
+
+    delete:
+      summary: Eliminar un tatuador
+
+      security:
+        - bearerAuth: []
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+
+          schema:
+            type: string
+
+      responses:
+        "200":
+          description: Tatuador eliminado correctamente
+
+        "404":
+          description: Tatuador no encontrado
+
+
+components:
+
+  securitySchemes:
+
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+
+  schemas:
+
+    TattooArtist:
+
+      type: object
+
+      properties:
+
+        name:
+          type: string
+          example: Carlos Ruiz
+
+        style:
+          type: string
+          enum:
+            - realism
+            - traditional
+            - blackwork
+            - minimalist
+            - japanese
+
+        experience:
+          type: integer
+          example: 10
+
+        available:
+          type: boolean
+          example: true

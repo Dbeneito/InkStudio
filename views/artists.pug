@@ -1,0 +1,12 @@
+doctype html
+html
+    head
+        title Tatuadores
+    body
+        h1 Lista de tatuadores
+
+        each artist in artists
+            div
+                h3= artist.name
+                p Estilo: #{artist.style}
+                p Experiencia: #{artist.experience} años

@@ -1,0 +1,145 @@
+{
+    "info": {
+        "name": "InkStudio API",
+        "description": "Colección de pruebas de la API del estudio de tatuajes",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+
+    "variable": [
+        {
+            "key": "url",
+            "value": "http://localhost:3000"
+        },
+        {
+            "key": "token",
+            "value": ""
+        }
+    ],
+
+    "item": [
+
+        {
+            "name": "Health Check",
+            "request": {
+                "method": "GET",
+                "url": "{{url}}/health"
+            }
+        },
+
+        {
+            "name": "Registro usuario",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\"username\":\"admin\",\n\"password\":\"123456\",\n\"role\":\"admin\"\n}"
+                },
+                "url": "{{url}}/auth/register"
+            }
+        },
+
+        {
+            "name": "Login",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\"username\":\"admin\",\n\"password\":\"123456\"\n}"
+                },
+                "url": "{{url}}/auth/login"
+            }
+        },
+
+        {
+            "name": "Obtener tatuadores",
+            "request": {
+                "method": "GET",
+                "url": "{{url}}/artists"
+            }
+        },
+
+        {
+            "name": "Crear tatuador",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\"name\":\"Carlos\",\n\"style\":\"realism\",\n\"experience\":10\n}"
+                },
+                "url": "{{url}}/artists"
+            }
+        },
+
+        {
+            "name": "Obtener citas",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": "{{url}}/appointments"
+            }
+        },
+
+        {
+            "name": "Crear diseño",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    },
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n\"title\":\"Dragon\",\n\"category\":\"animal\",\n\"sessions\":3\n}"
+                },
+                "url": "{{url}}/designs"
+            }
+        },
+
+        {
+            "name": "Obtener diseños",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": "{{url}}/designs"
+            }
+        }
+    ]
+}

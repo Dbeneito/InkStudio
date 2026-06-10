@@ -1,0 +1,35 @@
+doctype html
+html
+    head
+        title Nuevo tatuador
+    body
+        h1 Crear tatuador
+
+        form(action="/artists/create" method="POST")
+
+            label Nombre
+            input(
+                type="text"
+                name="name"
+            )
+
+            br
+
+            label Estilo
+            input(
+                type="text"
+                name="style"
+            )
+
+            br
+
+            label Experiencia
+            input(
+                type="number"
+                name="experience"
+            )
+
+            br
+
+            button(type="submit")
+                | Crear
